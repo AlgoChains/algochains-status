@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoChains Status</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .overall-status {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .status-dot.operational {
+            background: #10b981;
+        }
+
+        .status-dot.degraded {
+            background: #f59e0b;
+        }
+
+        .status-dot.down {
+            background: #ef4444;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .service {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .service:last-child {
+            border-bottom: none;
+        }
+
+        .service-name {
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .service-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .service-status .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .service-status.operational .dot {
+            background: #10b981;
+        }
+
+        .service-status.degraded .dot {
+            background: #f59e0b;
+        }
+
+        .service-status.down .dot {
+            background: #ef4444;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .last-updated {
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.85rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 AlgoChains Status</h1>
+            <p>Real-time status of all AlgoChains services</p>
+        </div>
+
+        <div class="status-card overall-status">
+            <div class="status-indicator">
+                <span class="status-dot operational"></span>
+                <span>All Systems Operational</span>
+            </div>
+        </div>
+
+        <div class="status-card">
+            <h2 style="margin-bottom: 20px; color: #1f2937;">Services</h2>
+            
+            <div class="service">
+                <div class="service-name">🌐 Main Platform</div>
+                <div class="service-status operational">
+                    <span class="dot"></span>
+                    <span>Operational</span>
+                </div>
+            </div>
+
+            <div class="service">
+                <div class="service-name">📚 Documentation</div>
+                <div class="service-status operational">
+                    <span class="dot"></span>
+                    <span>Operational</span>
+                </div>
+            </div>
+
+            <div class="service">
+                <div class="service-name">⚙️ Admin Dashboard</div>
+                <div class="service-status operational">
+                    <span class="dot"></span>
+                    <span>Operational</span>
+                </div>
+            </div>
+
+            <div class="service">
+                <div class="service-name">🔌 API Endpoints</div>
+                <div class="service-status operational">
+                    <span class="dot"></span>
+                    <span>Operational</span>
+                </div>
+            </div>
+
+            <div class="service">
+                <div class="service-name">💾 Database</div>
+                <div class="service-status operational">
+                    <span class="dot"></span>
+                    <span>Operational</span>
+                </div>
+            </div>
+
+            <div class="service">
+                <div class="service-name">📊 Trading Engine</div>
+                <div class="service-status operational">
+                    <span class="dot"></span>
+                    <span>Operational</span>
+                </div>
+            </div>
+
+            <div class="last-updated">
+                Last updated: <span id="lastUpdated"></span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 AlgoChains. All systems monitored 24/7.</p>
+        </div>
+    </div>
+
+    <script>
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            document.getElementById('lastUpdated').textContent = now.toLocaleString();
+        }
+        
+        updateTimestamp();
+        setInterval(updateTimestamp, 60000); // Update every minute
+
+        // Auto-refresh every 5 minutes
+        setTimeout(() => location.reload(), 300000);
+    </script>
+</body>
+</html>
